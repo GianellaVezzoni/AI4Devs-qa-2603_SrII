@@ -1,0 +1,12 @@
+{
+  "interviewFlow": {
+    "positionName": "Senior Frontend Developer",
+    "interviewFlow": {
+      "interviewSteps": [
+        { "id": 1, "name": "Screening" },
+        { "id": 2, "name": "Technical Interview" },
+        { "id": 3, "name": "HR Interview" }
+      ]
+    }
+  }
+}

@@ -69,7 +69,7 @@ const CandidateDetails = ({ candidate, onClose }) => {
     };
 
     return (
-        <Offcanvas show={!!candidate} onHide={onClose} placement="end">
+        <Offcanvas show={!!candidate} onHide={onClose} placement="end" data-testid="candidate-details-panel">
             <Offcanvas.Header closeButton>
                 <Offcanvas.Title>Detalles del Candidato</Offcanvas.Title>
             </Offcanvas.Header>
@@ -127,14 +127,16 @@ const CandidateDetails = ({ candidate, onClose }) => {
                                     name="notes"
                                     value={newInterview.notes}
                                     onChange={handleInputChange}
+                                    data-testid="interview-notes-input"
                                 />
                             </Form.Group>
                             <Form.Group controlId="formScore">
                                 <Form.Label>Puntuación</Form.Label>
-                                <div>
+                                <div data-testid="interview-score">
                                     {[1, 2, 3, 4, 5].map(score => (
                                         <span
                                             key={score}
+                                            data-testid={`score-star-${score}`}
                                             style={{
                                                 cursor: 'pointer',
                                                 color: newInterview.score >= score ? 'gold' : 'gray'
@@ -146,13 +148,13 @@ const CandidateDetails = ({ candidate, onClose }) => {
                                     ))}
                                 </div>
                             </Form.Group>
-                            <Button variant="primary" type="submit">
+                            <Button variant="primary" type="submit" data-testid="interview-submit-button">
                                 Registrar
                             </Button>
                         </Form>
                     </>
                 ) : (
-                    <p>Cargando...</p>
+                    <p data-testid="candidate-details-loading">Cargando...</p>
                 )}
             </Offcanvas.Body>
         </Offcanvas>

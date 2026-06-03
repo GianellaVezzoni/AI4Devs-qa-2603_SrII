@@ -44,7 +44,7 @@ const Positions: React.FC = () => {
     };
 
     return (
-        <Container className="mt-5">
+        <Container className="mt-5" data-testid="positions-page">
             <Button variant="link" onClick={() => navigate('/')} className="mb-3">
                 Volver al Dashboard
             </Button>
@@ -77,18 +77,21 @@ const Positions: React.FC = () => {
             <Row>
                 {positions.map((position, index) => (
                     <Col md={4} key={index} className="mb-4">
-                        <Card className="shadow-sm">
+                        <Card className="shadow-sm" data-testid={`position-card-${position.id}`}>
                             <Card.Body>
-                                <Card.Title>{position.title}</Card.Title>
+                                <Card.Title data-testid={`position-title-${position.id}`}>{position.title}</Card.Title>
                                 <Card.Text>
                                     <strong>Manager:</strong> {position.contactInfo}<br />
                                     <strong>Deadline:</strong> {position.applicationDeadline}
                                 </Card.Text>
-                                <span className={`badge ${position.status === 'Open' ? 'bg-warning' : position.status === 'Contratado' ? 'bg-success' : position.status === 'Borrador' ? 'bg-secondary' : 'bg-warning'} text-white`}>
+                                <span
+                                    data-testid={`position-status-${position.id}`}
+                                    className={`badge ${position.status === 'Open' ? 'bg-warning' : position.status === 'Contratado' ? 'bg-success' : position.status === 'Borrador' ? 'bg-secondary' : 'bg-warning'} text-white`}
+                                >
                                     {position.status}
                                 </span>
                                 <div className="d-flex justify-content-between mt-3">
-                                    <Button variant="primary" onClick={() => navigate(`/positions/${position.id}`)}>Ver proceso</Button>
+                                    <Button variant="primary" data-testid={`position-view-button-${position.id}`} onClick={() => navigate(`/positions/${position.id}`)}>Ver proceso</Button>
                                     <Button variant="secondary">Editar</Button>
                                 </div>
                             </Card.Body>

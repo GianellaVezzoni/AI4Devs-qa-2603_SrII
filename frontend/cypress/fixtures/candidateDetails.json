@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "email": "alice.smith@example.com",
+  "phone": "555-0100",
+  "address": "123 Main St",
+  "educations": [],
+  "workExperiences": [],
+  "resumes": [],
+  "applications": []
+}

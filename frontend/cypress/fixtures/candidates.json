@@ -1,0 +1,16 @@
+[
+  {
+    "candidateId": 1,
+    "fullName": "Alice Smith",
+    "currentInterviewStep": "Screening",
+    "averageScore": 3,
+    "applicationId": 101
+  },
+  {
+    "candidateId": 2,
+    "fullName": "Bob Johnson",
+    "currentInterviewStep": "Technical Interview",
+    "averageScore": 4,
+    "applicationId": 102
+  }
+]
